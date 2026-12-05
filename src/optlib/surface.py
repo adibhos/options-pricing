@@ -24,13 +24,23 @@ def call_prices(q: pd.DataFrame) -> pd.Series:
 
 
 def strike_violations(q: pd.DataFrame, tol: float = 1e-6) -> pd.DataFrame:
-    """Per expiry: call prices must fall with strike (vertical spreads) and be convex in strike (butterflies)."""
+    """Per expiry: call prices must fall with strike (vertical spreads) and be convex in strike (butterflies).
+
+    Prices are undiscounted calls as a fraction of the forward, and ``tol`` is in those price units:
+    a vertical violation is a call that costs more than the next-lower strike's by over ``tol`` (or falls by more
+    than the strike gap), a butterfly violation a call that lies above the chord between its two neighbours by over
+    ``tol``. Strikes quoted on both sides keep one price (the mean of the two).
+    """
     rows = []
-    for exp, g in q.assign(c=call_prices(q)).sort_values("k").groupby("expiry"):
+    for exp, g in q.assign(c=call_prices(q)).groupby("expiry"):
+        g = g.groupby("k", as_index=False).agg(c=("c", "mean"), f=("f", "first"))
         k, c = g["k"].to_numpy() / g["f"].iloc[0], g["c"].to_numpy()
-        slope = np.diff(c) / np.diff(k)
-        vertical = int((slope > tol).sum() + (slope < -1 - tol).sum())
-        butterfly = int((np.diff(slope) < -tol).sum()) if len(slope) > 1 else 0
+        dk, dc = np.diff(k), np.diff(c)
+        vertical = int((dc > tol).sum() + (dc < -dk - tol).sum())
+        butterfly = 0
+        if len(k) > 2:
+            w = (k[2:] - k[1:-1]) / (k[2:] - k[:-2])
+            butterfly = int((c[1:-1] - (w * c[:-2] + (1 - w) * c[2:]) > tol).sum())
         rows.append({"expiry": exp, "quotes": len(g), "vertical": vertical, "butterfly": butterfly})
     return pd.DataFrame(rows)
 

@@ -6,5 +6,5 @@ __pycache__/
 .ruff_cache/
 .env
 
-# Option-chain snapshots from Yahoo (re-created by scripts/fetch_chain.py; not committed)
+# Option-chain snapshots from Yahoo (re-created by scripts/calibrate_spy.py; not committed)
 data/

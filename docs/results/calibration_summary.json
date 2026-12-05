@@ -1,0 +1,94 @@
+{
+  "valuation_date": "2026-12-04",
+  "spot": 728.0800170898438,
+  "filter_counts": {
+    "raw quotes": 6101,
+    "expiries where the pre-registered regression D was in [0.9, 1.0]": 0,
+    "T-bill rate used (continuous) and its date": "0.04133 (2026-12-03)",
+    "expiries kept / dropped (no forward)": "18 / 0",
+    "after: out of the money": 3474,
+    "after: |ln K/F| <= 0.25": 2478,
+    "after: bid > 0 and ask > bid": 2400,
+    "after: relative spread <= 0.25": 2213,
+    "after: open interest >= 100": 1526,
+    "IV not solvable (dropped)": 0,
+    "quotes calibrated": 1526,
+    "expiries calibrated": 17
+  },
+  "params": {
+    "v0": 0.04818120596818842,
+    "kappa": 16.71258401651247,
+    "theta": 0.04327259265947355,
+    "sigma": 2.9999999999999996,
+    "rho": -0.7340765887919467
+  },
+  "feller_condition_holds": false,
+  "iv_rmse_vol_pts": 0.8931559603545605,
+  "acceptable_under_plan": true,
+  "largest_errors": [
+    {
+      "expiry": "2026-12-18",
+      "k": 570.0,
+      "call": false,
+      "iv": 0.554439336065357,
+      "model_iv": 0.46891945647170935,
+      "error_vol_pts": -8.551987959364766
+    },
+    {
+      "expiry": "2026-12-18",
+      "k": 575.0,
+      "call": false,
+      "iv": 0.5415955229174448,
+      "model_iv": 0.4620528367284838,
+      "error_vol_pts": -7.954268618896104
+    },
+    {
+      "expiry": "2026-12-18",
+      "k": 580.0,
+      "call": false,
+      "iv": 0.5294926000824647,
+      "model_iv": 0.45512252813068743,
+      "error_vol_pts": -7.437007195177725
+    },
+    {
+      "expiry": "2026-12-18",
+      "k": 585.0,
+      "call": false,
+      "iv": 0.5159454193088897,
+      "model_iv": 0.4481273469711437,
+      "error_vol_pts": -6.7818072337746
+    },
+    {
+      "expiry": "2026-12-18",
+      "k": 590.0,
+      "call": false,
+      "iv": 0.5039958893665786,
+      "model_iv": 0.4410590234856981,
+      "error_vol_pts": -6.293686588088049
+    }
+  ],
+  "best_start": 2,
+  "nfev": 13,
+  "calibration_seconds": 2819.4,
+  "arbitrage": {
+    "tol 1e-06": {
+      "vertical_violations": 1,
+      "butterfly_violations": 294,
+      "calendar_violations": 0,
+      "strike_triples_checked": 1492
+    },
+    "tol 1e-05": {
+      "vertical_violations": 1,
+      "butterfly_violations": 190,
+      "calendar_violations": 0,
+      "strike_triples_checked": 1492
+    },
+    "tol 0.0001": {
+      "vertical_violations": 1,
+      "butterfly_violations": 8,
+      "calendar_violations": 0,
+      "strike_triples_checked": 1492
+    },
+    "median_spread_over_forward": 0.00021998905672120648
+  }
+}

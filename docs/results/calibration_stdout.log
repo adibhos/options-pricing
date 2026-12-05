@@ -1,0 +1,97 @@
+{
+ "valuation_date": "2026-12-04",
+ "spot": 728.0800170898438,
+ "filter_counts": {
+  "raw quotes": 6101,
+  "expiries where the pre-registered regression D was in [0.9, 1.0]": 0,
+  "T-bill rate used (continuous) and its date": "0.04133 (2026-12-03)",
+  "expiries kept / dropped (no forward)": "18 / 0",
+  "after: out of the money": 3474,
+  "after: |ln K/F| <= 0.25": 2478,
+  "after: bid > 0 and ask > bid": 2400,
+  "after: relative spread <= 0.25": 2213,
+  "after: open interest >= 100": 1526,
+  "IV not solvable (dropped)": 0,
+  "quotes calibrated": 1526,
+  "expiries calibrated": 17
+ },
+ "params": {
+  "v0": 0.04818120596818842,
+  "kappa": 16.71258401651247,
+  "theta": 0.04327259265947355,
+  "sigma": 2.9999999999999996,
+  "rho": -0.7340765887919467
+ },
+ "feller_condition_holds": false,
+ "iv_rmse_vol_pts": 0.8931559603545605,
+ "acceptable_under_plan": true,
+ "largest_errors": [
+  {
+   "expiry": "2026-12-18",
+   "k": 570.0,
+   "call": false,
+   "iv": 0.554439336065357,
+   "model_iv": 0.46891945647170935,
+   "error_vol_pts": -8.551987959364766
+  },
+  {
+   "expiry": "2026-12-18",
+   "k": 575.0,
+   "call": false,
+   "iv": 0.5415955229174448,
+   "model_iv": 0.4620528367284838,
+   "error_vol_pts": -7.954268618896104
+  },
+  {
+   "expiry": "2026-12-18",
+   "k": 580.0,
+   "call": false,
+   "iv": 0.5294926000824647,
+   "model_iv": 0.45512252813068743,
+   "error_vol_pts": -7.437007195177725
+  },
+  {
+   "expiry": "2026-12-18",
+   "k": 585.0,
+   "call": false,
+   "iv": 0.5159454193088897,
+   "model_iv": 0.4481273469711437,
+   "error_vol_pts": -6.7818072337746
+  },
+  {
+   "expiry": "2026-12-18",
+   "k": 590.0,
+   "call": false,
+   "iv": 0.5039958893665786,
+   "model_iv": 0.4410590234856981,
+   "error_vol_pts": -6.293686588088049
+  }
+ ],
+ "best_start": 2,
+ "nfev": 13,
+ "calibration_seconds": 2819.4,
+ "arbitrage": {
+  "vertical_violations": 1,
+  "butterfly_violations": 296,
+  "calendar_violations": 0,
+  "tolerance": 1e-06
+ }
+}
+        expiry      t  quotes  rmse_vol_pts  mean_error_vol_pts
+0   2026-12-18  0.038     134         2.063              -1.002
+1   2026-12-24  0.055     100         0.998              -0.026
+2   2026-12-31  0.074     218         1.112               0.665
+3   2027-01-08  0.096      73         0.886               0.310
+4   2027-01-15  0.115      53         0.759               0.428
+5   2027-01-29  0.153     161         0.453               0.049
+6   2027-02-19  0.211      60         0.263               0.037
+7   2027-02-26  0.230     120         0.213              -0.115
+8   2027-03-19  0.288      65         0.316              -0.207
+9   2027-03-31  0.321      94         0.298              -0.121
+10  2027-04-16  0.364      58         0.343              -0.135
+11  2027-04-30  0.403      79         0.320              -0.112
+12  2027-05-28  0.479      11         0.496              -0.344
+13  2027-06-17  0.534      75         0.498              -0.087
+14  2027-06-30  0.570      94         0.484               0.003
+15  2027-09-17  0.786      75         0.754               0.036
+16  2027-09-30  0.822      56         0.753               0.180

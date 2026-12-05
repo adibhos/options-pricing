@@ -40,4 +40,17 @@ calibration pipeline and its diagnostics, not a study of option-market behaviour
 
 ## Changes
 
-(none yet)
+- **2026-12-05, after the first run failed (no calibration result had been computed):** the pre-registered
+  put–call-parity regression gave discount factors above 1 for **all 18 expiries** (implied rates from −1.1% to
+  −38% a year; corrected from an earlier diagnostic run, see `forwards.csv`), so every expiry was dropped and nothing could be calibrated. Cause: SPY options are American. Early
+  exercise (in-the-money calls before SPY's quarterly ex-dividend date, deep in-the-money puts) adds value that grows
+  with moneyness, which tilts C − P against K; European parity does not hold across a ±10% strike band. Narrower bands
+  (±5%, ±2.5%) gave the same sign. **Changed:** the discount factor comes from the latest 3-month T-bill rate (FRED
+  DTB3, converted to a continuous rate), and the forward from parity at the three strikes nearest spot
+  (median of K + (C − P) / D), where early-exercise value is smallest. The regression estimates are still computed and
+  reported for every expiry (`forwards.csv`). Everything else in the plan is unchanged. Out-of-the-money options are
+  still treated as European; their early-exercise premium is small but not zero, and this is listed as not checked.
+- **2026-12-05, after the calibration had run:** the butterfly check in `optlib.surface` applied the stated
+  tolerance to differences of slopes instead of prices, so the tolerance barely mattered. Fixed to price units (each
+  call against the chord between its neighbours) and the checks re-run on the same quotes; both counts are reported in
+  `results.md`. Counts at two larger tolerances are added as description only. The fit does not use this check.

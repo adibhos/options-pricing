@@ -1,0 +1,7 @@
+task,seconds,options,microseconds_per_option
+"Black-Scholes, 1,000,000 options (vectorised)",0.361803,1e+06,0.361803
+"Implied vol (Brent), 1,000 options",5.45017,1000,5450.17
+"CRR tree, 1,000 steps, American put",0.0932333,1,93233.3
+"Monte Carlo, 1,000,000 paths (antithetic + control)",0.0571624,1,57162.4
+"Heston COS, 100 strikes, 1,024 terms",0.0238354,100,238.354
+"Heston Gil-Pelaez quadrature, 1 strike",0.0151019,1,15101.9
