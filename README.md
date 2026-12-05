@@ -5,7 +5,7 @@ solver, binomial trees for American options, Monte Carlo with variance reduction
 model priced by the COS method), every method tested against an independent one, then used to calibrate Heston to a
 real SPY option chain under a plan written before the data was fetched.
 
-**Paper:** [`docs/paper.pdf`](docs/paper.pdf) · **Results:** [`docs/results.md`](docs/results.md) ·
+**Paper:** [`docs/paper.pdf`](docs/paper.pdf) ([markdown](docs/paper.md)) · **Results:** [`docs/results.md`](docs/results.md) ·
 **Plan:** [`docs/calibration_plan.md`](docs/calibration_plan.md)
 
 ![Smiles](docs/results/smiles.png)
